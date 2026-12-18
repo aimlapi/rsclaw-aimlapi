@@ -198,4 +198,15 @@ mod tests {
         assert!(p.model.starts_with("aimlapi/"));
         assert_eq!(p.label, "AI/ML API");
     }
+
+    #[test]
+    fn aimlapi_follows_rsclaw_and_agnes_in_picker_order() {
+        let cat = embedded_catalog();
+        for key in [|p: &ProviderDef| p.order_en, |p: &ProviderDef| p.order_zh] {
+            let mut provs: Vec<&ProviderDef> = cat.providers.iter().collect();
+            provs.sort_by_key(|p| (key(p), p.name.clone()));
+            let names: Vec<&str> = provs.iter().take(3).map(|p| p.name.as_str()).collect();
+            assert_eq!(names, ["rsclaw", "agnes", "aimlapi"]);
+        }
+    }
 }

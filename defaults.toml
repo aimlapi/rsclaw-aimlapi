@@ -54,138 +54,6 @@ has_base_url     = true
 order_zh        = 1
 order_en        = 1
 
-[[providers]]
-name       = "doubao"
-label      = "Doubao (ByteDance)"
-env_var    = "ARK_API_KEY"
-model      = "doubao/doubao-seed-2.0-pro"
-base_url   = "https://ark.cn-beijing.volces.com/api/v3"
-api_type   = "openai-responses"
-needs_key  = true
-name_zh         = "Doubao (豆包)"
-name_en         = "Doubao (豆包)"
-tag_zh          = "字节跳动"
-tag_en          = "ByteDance"
-key_label       = "ARK API Key"
-key_placeholder = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-has_base_url     = true
-order_zh        = 4
-order_en        = 11
-
-[[providers]]
-name       = "qwen"
-label      = "Qwen (千问)"
-env_var    = "DASHSCOPE_API_KEY"
-model      = "qwen/qwen-plus"
-base_url   = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-needs_key  = true
-name_zh         = "Qwen (千问)"
-name_en         = "Qwen (千问)"
-tag_zh          = "国内直连"
-tag_en          = "China direct"
-key_label       = "DashScope API Key"
-key_placeholder = "sk-..."
-order_zh        = 2
-order_en        = 12
-
-[[providers]]
-name       = "minimax"
-label      = "MiniMax"
-env_var    = "MINIMAX_API_KEY"
-model      = "minimax/MiniMax-M2.5"
-base_url   = "https://api.minimaxi.com/v1"
-needs_key  = true
-name_zh         = "MiniMax"
-name_en         = "MiniMax"
-tag_zh          = "国内"
-tag_en          = "China"
-key_label       = "MiniMax API Key"
-key_placeholder = "eyJ..."
-order_zh        = 7
-order_en        = 13
-
-[[providers]]
-name       = "deepseek"
-label      = "DeepSeek"
-env_var    = "DEEPSEEK_API_KEY"
-model      = "deepseek/deepseek-v4-flash"
-base_url   = "https://api.deepseek.com/v1"
-needs_key  = true
-name_zh         = "DeepSeek"
-name_en         = "DeepSeek"
-tag_zh          = "低成本"
-tag_en          = "Low cost"
-key_label       = "DeepSeek API Key"
-key_placeholder = "sk-..."
-order_zh        = 3
-order_en        = 14
-
-[[providers]]
-name       = "kimi"
-label      = "Kimi"
-env_var    = "MOONSHOT_API_KEY"
-model      = "kimi/kimi-k2.6"
-base_url   = "https://api.moonshot.cn/v1"
-user_agent = "rsclaw/2026.11.1"
-needs_key  = true
-name_zh         = "Kimi"
-name_en         = "Kimi"
-tag_zh          = "国内"
-tag_en          = "China"
-key_label       = "Kimi API Key"
-key_placeholder = "sk-..."
-has_base_url     = true
-order_zh        = 8
-order_en        = 15
-
-[[providers]]
-name       = "zhipu"
-label      = "Zhipu (GLM)"
-env_var    = "ZHIPU_API_KEY"
-model      = "zhipu/glm-4-plus"
-base_url   = "https://open.bigmodel.cn/api/paas/v4"
-needs_key  = true
-name_zh         = "Zhipu (GLM)"
-name_en         = "Zhipu (GLM)"
-tag_zh          = "国内"
-tag_en          = "China"
-key_label       = "Zhipu API Key"
-key_placeholder = "sk-..."
-order_zh        = 9
-order_en        = 16
-
-[[providers]]
-name       = "gaterouter"
-label      = "GateRouter"
-env_var    = "GATEROUTER_API_KEY"
-model      = "gaterouter/auto"
-base_url   = "https://api.gaterouter.ai/openai/v1"
-needs_key  = true
-name_zh         = "GateRouter"
-name_en         = "GateRouter"
-tag_zh          = "聚合路由"
-tag_en          = "Aggregator"
-key_label       = "GateRouter Key"
-key_placeholder = "sk-..."
-order_zh        = 11
-order_en        = 17
-
-[[providers]]
-name       = "openrouter"
-label      = "OpenRouter"
-env_var    = "OPENROUTER_API_KEY"
-model      = "openrouter/anthropic/claude-sonnet-4.6"
-base_url   = "https://openrouter.ai/api/v1"
-needs_key  = true
-name_zh         = "OpenRouter"
-name_en         = "OpenRouter"
-tag_zh          = "聚合路由"
-tag_en          = "Aggregator"
-key_label       = "OpenRouter Key"
-key_placeholder = "sk-or-..."
-order_zh        = 12
-order_en        = 6
-
 # AI/ML API — OpenAI-compatible gateway (chat/completions, /models) with
 # Bearer auth. The model id after `aimlapi/` is forwarded as-is, e.g.
 # aimlapi/openai/gpt-5.4-mini. Catalog: https://api.aimlapi.com/v1/models
@@ -202,8 +70,140 @@ tag_zh          = "聚合路由"
 tag_en          = "Aggregator"
 key_label       = "AI/ML API Key"
 key_placeholder = "sk-..."
-order_zh        = 19
-order_en        = 19
+order_zh        = 2
+order_en        = 2
+
+[[providers]]
+name       = "doubao"
+label      = "Doubao (ByteDance)"
+env_var    = "ARK_API_KEY"
+model      = "doubao/doubao-seed-2.0-pro"
+base_url   = "https://ark.cn-beijing.volces.com/api/v3"
+api_type   = "openai-responses"
+needs_key  = true
+name_zh         = "Doubao (豆包)"
+name_en         = "Doubao (豆包)"
+tag_zh          = "字节跳动"
+tag_en          = "ByteDance"
+key_label       = "ARK API Key"
+key_placeholder = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+has_base_url     = true
+order_zh        = 5
+order_en        = 12
+
+[[providers]]
+name       = "qwen"
+label      = "Qwen (千问)"
+env_var    = "DASHSCOPE_API_KEY"
+model      = "qwen/qwen-plus"
+base_url   = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+needs_key  = true
+name_zh         = "Qwen (千问)"
+name_en         = "Qwen (千问)"
+tag_zh          = "国内直连"
+tag_en          = "China direct"
+key_label       = "DashScope API Key"
+key_placeholder = "sk-..."
+order_zh        = 3
+order_en        = 13
+
+[[providers]]
+name       = "minimax"
+label      = "MiniMax"
+env_var    = "MINIMAX_API_KEY"
+model      = "minimax/MiniMax-M2.5"
+base_url   = "https://api.minimaxi.com/v1"
+needs_key  = true
+name_zh         = "MiniMax"
+name_en         = "MiniMax"
+tag_zh          = "国内"
+tag_en          = "China"
+key_label       = "MiniMax API Key"
+key_placeholder = "eyJ..."
+order_zh        = 8
+order_en        = 14
+
+[[providers]]
+name       = "deepseek"
+label      = "DeepSeek"
+env_var    = "DEEPSEEK_API_KEY"
+model      = "deepseek/deepseek-v4-flash"
+base_url   = "https://api.deepseek.com/v1"
+needs_key  = true
+name_zh         = "DeepSeek"
+name_en         = "DeepSeek"
+tag_zh          = "低成本"
+tag_en          = "Low cost"
+key_label       = "DeepSeek API Key"
+key_placeholder = "sk-..."
+order_zh        = 4
+order_en        = 15
+
+[[providers]]
+name       = "kimi"
+label      = "Kimi"
+env_var    = "MOONSHOT_API_KEY"
+model      = "kimi/kimi-k2.6"
+base_url   = "https://api.moonshot.cn/v1"
+user_agent = "rsclaw/2026.11.1"
+needs_key  = true
+name_zh         = "Kimi"
+name_en         = "Kimi"
+tag_zh          = "国内"
+tag_en          = "China"
+key_label       = "Kimi API Key"
+key_placeholder = "sk-..."
+has_base_url     = true
+order_zh        = 9
+order_en        = 16
+
+[[providers]]
+name       = "zhipu"
+label      = "Zhipu (GLM)"
+env_var    = "ZHIPU_API_KEY"
+model      = "zhipu/glm-4-plus"
+base_url   = "https://open.bigmodel.cn/api/paas/v4"
+needs_key  = true
+name_zh         = "Zhipu (GLM)"
+name_en         = "Zhipu (GLM)"
+tag_zh          = "国内"
+tag_en          = "China"
+key_label       = "Zhipu API Key"
+key_placeholder = "sk-..."
+order_zh        = 10
+order_en        = 17
+
+[[providers]]
+name       = "gaterouter"
+label      = "GateRouter"
+env_var    = "GATEROUTER_API_KEY"
+model      = "gaterouter/auto"
+base_url   = "https://api.gaterouter.ai/openai/v1"
+needs_key  = true
+name_zh         = "GateRouter"
+name_en         = "GateRouter"
+tag_zh          = "聚合路由"
+tag_en          = "Aggregator"
+key_label       = "GateRouter Key"
+key_placeholder = "sk-..."
+order_zh        = 12
+order_en        = 18
+
+[[providers]]
+name       = "openrouter"
+label      = "OpenRouter"
+env_var    = "OPENROUTER_API_KEY"
+model      = "openrouter/anthropic/claude-sonnet-4.6"
+base_url   = "https://openrouter.ai/api/v1"
+needs_key  = true
+name_zh         = "OpenRouter"
+name_en         = "OpenRouter"
+tag_zh          = "聚合路由"
+tag_en          = "Aggregator"
+key_label       = "OpenRouter Key"
+key_placeholder = "sk-or-..."
+order_zh        = 13
+order_en        = 7
 
 [[providers]]
 name       = "anthropic"
@@ -219,8 +219,8 @@ tag_zh          = "推荐"
 tag_en          = "Recommended"
 key_label       = "Anthropic API Key"
 key_placeholder = "sk-ant-..."
-order_zh        = 13
-order_en        = 2
+order_zh        = 14
+order_en        = 3
 
 [[providers]]
 name       = "openai"
@@ -233,8 +233,8 @@ name_zh         = "OpenAI (GPT)"
 name_en         = "OpenAI (GPT)"
 key_label       = "OpenAI API Key"
 key_placeholder = "sk-..."
-order_zh        = 14
-order_en        = 3
+order_zh        = 15
+order_en        = 4
 
 [[providers]]
 name       = "gemini"
@@ -248,8 +248,8 @@ name_zh         = "Google Gemini"
 name_en         = "Google Gemini"
 key_label       = "Gemini API Key"
 key_placeholder = "AIza..."
-order_zh        = 15
-order_en        = 4
+order_zh        = 16
+order_en        = 5
 
 [[providers]]
 name       = "xai"
@@ -262,8 +262,8 @@ name_zh         = "xAI (Grok)"
 name_en         = "xAI (Grok)"
 key_label       = "xAI API Key"
 key_placeholder = "xai-..."
-order_zh        = 16
-order_en        = 5
+order_zh        = 17
+order_en        = 6
 
 [[providers]]
 name       = "groq"
@@ -278,8 +278,8 @@ tag_zh          = "快速推理"
 tag_en          = "Fast"
 key_label       = "Groq API Key"
 key_placeholder = "gsk_..."
-order_zh        = 17
-order_en        = 10
+order_zh        = 18
+order_en        = 11
 
 [[providers]]
 name       = "siliconflow"
@@ -294,8 +294,8 @@ tag_zh          = "国内加速"
 tag_en          = "China accel"
 key_label       = "SiliconFlow Key"
 key_placeholder = "sk-..."
-order_zh        = 18
-order_en        = 18
+order_zh        = 19
+order_en        = 19
 
 [[providers]]
 name       = "ollama"
@@ -312,8 +312,8 @@ tag_en          = "No Key"
 key_label       = "URL"
 key_placeholder = "http://localhost:11434/v1"
 is_url           = true
-order_zh        = 10
-order_en        = 7
+order_zh        = 11
+order_en        = 8
 
 [[providers]]
 name       = "codingplan"
@@ -331,8 +331,8 @@ tag_en          = "Coding Plan"
 key_label       = "API URL"
 key_placeholder = "https://api.example.com/v1"
 is_url           = true
-order_zh        = 6
-order_en        = 9
+order_zh        = 7
+order_en        = 10
 
 [[providers]]
 name       = "custom"
@@ -349,8 +349,8 @@ tag_en          = "Custom"
 key_label       = "API URL"
 key_placeholder = "https://api.example.com/v1"
 is_url           = true
-order_zh        = 5
-order_en        = 8
+order_zh        = 6
+order_en        = 9
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Channels
