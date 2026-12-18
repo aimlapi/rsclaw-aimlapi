@@ -256,6 +256,7 @@ const FALLBACK_PROVIDERS: Record<string, CatalogProviderDef> = {
   custom:      { id: "custom",      name: "Custom Provider",    tag: "自定义",            tagEn: "Custom",            keyLabel: "API URL",             keyPlaceholder: "https://api.example.com/v1", defaultModel: "", isUrl: true },
   gaterouter:  { id: "gaterouter",  name: "GateRouter",         tag: "聚合路由",      tagEn: "Aggregator",        keyLabel: "GateRouter Key",      keyPlaceholder: "sk-...", defaultModel: "" },
   openrouter:  { id: "openrouter",  name: "OpenRouter",         tag: "聚合路由",      tagEn: "Aggregator",        keyLabel: "OpenRouter Key",      keyPlaceholder: "sk-or-...", defaultModel: "" },
+  aimlapi:     { id: "aimlapi",     name: "AI/ML API",          tag: "聚合路由",      tagEn: "Aggregator",        keyLabel: "AI/ML API Key",       keyPlaceholder: "sk-...", defaultModel: "anthropic/claude-sonnet-4.6" },
   anthropic:   { id: "anthropic",   name: "Anthropic (Claude)", tag: "推荐",                  tagEn: "Recommended",       keyLabel: "Anthropic API Key",   keyPlaceholder: "sk-ant-...", defaultModel: "" },
   openai:      { id: "openai",      name: "OpenAI (GPT)",       tag: "",                              tagEn: "",                  keyLabel: "OpenAI API Key",      keyPlaceholder: "sk-...", defaultModel: "" },
   gemini:      { id: "gemini",      name: "Google Gemini",      tag: "",                              tagEn: "",                  keyLabel: "Gemini API Key",      keyPlaceholder: "AIza...", defaultModel: "" },
@@ -268,8 +269,8 @@ const FALLBACK_PROVIDERS: Record<string, CatalogProviderDef> = {
 FALLBACK_PROVIDERS.grok = FALLBACK_PROVIDERS.xai;
 
 // Old order arrays used `grok`; remap to `xai` to match the canonical id.
-const FALLBACK_PROV_ORDER_ZH = ["rsclaw","agnes","qwen","deepseek","doubao","custom","codingplan","minimax","kimi","zhipu","ollama","gaterouter","openrouter","anthropic","openai","gemini","xai","groq","siliconflow"];
-const FALLBACK_PROV_ORDER_EN = ["rsclaw","agnes","anthropic","openai","gemini","xai","openrouter","ollama","custom","codingplan","groq","doubao","qwen","minimax","deepseek","kimi","zhipu","gaterouter","siliconflow"];
+const FALLBACK_PROV_ORDER_ZH = ["rsclaw","agnes","qwen","deepseek","doubao","custom","codingplan","minimax","kimi","zhipu","ollama","gaterouter","openrouter","anthropic","openai","gemini","xai","groq","siliconflow","aimlapi"];
+const FALLBACK_PROV_ORDER_EN = ["rsclaw","agnes","anthropic","openai","gemini","xai","openrouter","ollama","custom","codingplan","groq","doubao","qwen","minimax","deepseek","kimi","zhipu","gaterouter","siliconflow","aimlapi"];
 
 const FALLBACK_CHANNELS: Record<string, CatalogChannelDef> = {
   feishu:   { id: "feishu",   icon: "飞", name: "飞书 / Lark", nameEn: "Feishu / Lark",  hasQr: true, qrLabel: "扫码", qrLabelEn: "QR", credFields: [
@@ -335,6 +336,7 @@ const FALLBACK_SEARCH_ZH: CatalogSearchEngineDef[] = [
   { value: "bing",       label: "Bing (需 API Key)" },
   { value: "brave",      label: "Brave (需 API Key)" },
   { value: "serper",     label: "Serper (需 API Key)" },
+  { value: "aimlapi",    label: "AI/ML API (需 API Key)" },
 ];
 const FALLBACK_SEARCH_EN: CatalogSearchEngineDef[] = [
   { value: "bing-free",  label: "Bing (free)" },
@@ -346,6 +348,7 @@ const FALLBACK_SEARCH_EN: CatalogSearchEngineDef[] = [
   { value: "bing",       label: "Bing (API key)" },
   { value: "brave",      label: "Brave (API key)" },
   { value: "serper",     label: "Serper (API key)" },
+  { value: "aimlapi",    label: "AI/ML API (API key)" },
 ];
 
 export const FALLBACK_CATALOG: Catalog = {

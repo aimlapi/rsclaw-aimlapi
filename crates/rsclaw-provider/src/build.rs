@@ -259,6 +259,7 @@ pub fn build_providers(config: &RuntimeConfig) -> ProviderRegistry {
             "https://openrouter.ai/api/v1",
             "OPENROUTER_API_KEY",
         ),
+        ("aimlapi", "https://api.aimlapi.com/v1", "AIMLAPI_API_KEY"),
         ("xai", "https://api.x.ai/v1", "XAI_API_KEY"),
         ("cerebras", "https://api.cerebras.ai/v1", "CEREBRAS_API_KEY"),
         (

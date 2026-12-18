@@ -178,3 +178,24 @@ pub fn embedded_catalog() -> Catalog {
     Catalog::from_toml_str(crate::loader::embedded_defaults_toml())
         .expect("embedded defaults.toml is always valid")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn embedded_catalog_ships_aimlapi_provider() {
+        let cat = embedded_catalog();
+        let p = cat
+            .providers
+            .iter()
+            .find(|p| p.name == "aimlapi")
+            .expect("aimlapi provider entry");
+        assert_eq!(p.base_url, "https://api.aimlapi.com/v1");
+        assert_eq!(p.env_var, "AIMLAPI_API_KEY");
+        assert_eq!(p.api_type, "openai");
+        assert!(p.needs_key);
+        assert!(p.model.starts_with("aimlapi/"));
+        assert_eq!(p.label, "AI/ML API");
+    }
+}

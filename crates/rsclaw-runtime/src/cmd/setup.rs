@@ -198,7 +198,7 @@ fn default_config(lang: &str) -> String {
   }},
   tools: {{
     webSearch: {{
-      // provider: "bing-free",      // bing-free | baidu-free | sogou-free | duckduckgo-free | serper | google | bing | brave
+      // provider: "bing-free",      // bing-free | baidu-free | sogou-free | duckduckgo-free | serper | google | bing | brave | aimlapi
       // serperApiKey: "${{SERPER_API_KEY}}",
     }},
     webFetch: {{
@@ -3226,6 +3226,7 @@ async fn configure_web_search(val: &mut serde_json::Value) -> Result<()> {
             "Google (需要接口密钥)".into(),
             "Bing (需要接口密钥)".into(),
             "Brave (需要接口密钥)".into(),
+            "AI/ML API (需要接口密钥)".into(),
         ]
     } else {
         vec![
@@ -3237,6 +3238,7 @@ async fn configure_web_search(val: &mut serde_json::Value) -> Result<()> {
             "Google (API key)".into(),
             "Bing (API key)".into(),
             "Brave (API key)".into(),
+            "AI/ML API (API key)".into(),
         ]
     };
     let provider_refs: Vec<&str> = providers.iter().map(|s| s.as_str()).collect();
@@ -3254,6 +3256,7 @@ async fn configure_web_search(val: &mut serde_json::Value) -> Result<()> {
         "google" => 5,
         "bing" => 6,
         "brave" => 7,
+        "aimlapi" => 8,
         _ => 0,
     };
 
@@ -3350,6 +3353,22 @@ async fn configure_web_search(val: &mut serde_json::Value) -> Result<()> {
             match password_step("  Brave API Key") {
                 StepResult::Next(key) if !key.is_empty() => {
                     set_nested_value(val, "tools.webSearch.braveApiKey", serde_json::json!(key))?;
+                }
+                _ => {}
+            }
+        }
+        StepResult::Next(8) => {
+            // AI/ML API Toolbox (empty key = use env AIMLAPI_API_KEY)
+            ensure_json_path(val, &["tools"]);
+            ensure_json_path(val, &["tools", "webSearch"]);
+            set_nested_value(
+                val,
+                "tools.webSearch.provider",
+                serde_json::json!("aimlapi"),
+            )?;
+            match password_step("  AI/ML API Key") {
+                StepResult::Next(key) if !key.is_empty() => {
+                    set_nested_value(val, "tools.webSearch.aimlapiApiKey", serde_json::json!(key))?;
                 }
                 _ => {}
             }

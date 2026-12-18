@@ -186,6 +186,25 @@ key_placeholder = "sk-or-..."
 order_zh        = 12
 order_en        = 6
 
+# AI/ML API — OpenAI-compatible gateway (chat/completions, /models) with
+# Bearer auth. The model id after `aimlapi/` is forwarded as-is, e.g.
+# aimlapi/openai/gpt-5.4-mini. Catalog: https://api.aimlapi.com/v1/models
+[[providers]]
+name       = "aimlapi"
+label      = "AI/ML API"
+env_var    = "AIMLAPI_API_KEY"
+model      = "aimlapi/anthropic/claude-sonnet-4.6"
+base_url   = "https://api.aimlapi.com/v1"
+needs_key  = true
+name_zh         = "AI/ML API"
+name_en         = "AI/ML API"
+tag_zh          = "聚合路由"
+tag_en          = "Aggregator"
+key_label       = "AI/ML API Key"
+key_placeholder = "sk-..."
+order_zh        = 19
+order_en        = 19
+
 [[providers]]
 name       = "anthropic"
 label      = "Anthropic (Claude)"
@@ -619,6 +638,16 @@ url      = "https://google.serper.dev/search"
 env_var  = "SERPER_API_KEY"
 needs_key = true
 order    = 8
+
+[[search_engines]]
+name     = "aimlapi"
+label    = "AI/ML API"
+label_zh = "AI/ML API (需 API Key)"
+label_en = "AI/ML API (API key)"
+url      = "https://tools.aimlapi.com/v1/tools/run"
+env_var  = "AIMLAPI_API_KEY"
+needs_key = true
+order    = 9
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Video Generation Providers (used by video_gen tool)

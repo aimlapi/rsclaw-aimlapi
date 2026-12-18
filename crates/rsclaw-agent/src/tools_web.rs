@@ -443,6 +443,10 @@ impl AgentRuntime {
             ws_cfg.and_then(|c| c.serper_api_key.as_ref()),
             "SERPER_API_KEY",
         );
+        let aimlapi_key = resolve_key(
+            ws_cfg.and_then(|c| c.aimlapi_api_key.as_ref()),
+            "AIMLAPI_API_KEY",
+        );
         // A keyed provider without its key, or a name we don't know, falls
         // back to the free providers instead of failing the call: models
         // pick a provider by name and then retry the same dead end.
@@ -451,6 +455,7 @@ impl AgentRuntime {
             "google",
             "brave",
             "bing",
+            "aimlapi",
             "duckduckgo-free",
             "bing-free",
             "baidu-free",
@@ -461,6 +466,7 @@ impl AgentRuntime {
             "google" if google_key.is_none() || google_cx.is_none() => "",
             "brave" if brave_key.is_none() => "",
             "serper" if serper_key.is_none() => "",
+            "aimlapi" if aimlapi_key.is_none() => "",
             p if !p.is_empty() && !KNOWN_PROVIDERS.contains(&p) => "",
             p => p,
         };
@@ -653,6 +659,10 @@ impl AgentRuntime {
                     })
                     .unwrap_or_default()
             }
+            "aimlapi" => {
+                let key = aimlapi_key.ok_or_else(|| anyhow!("web_search: AI/ML API key not set (config tools.webSearch.aimlapiApiKey or env AIMLAPI_API_KEY)"))?;
+                aimlapi_toolbox_search(AIMLAPI_TOOLBOX_RUN_URL, &key, query, limit).await?
+            }
             // Free HTML scraping providers (no API key needed)
             "bing-free" => {
                 let lang = self
@@ -723,7 +733,7 @@ impl AgentRuntime {
             }
             other => {
                 return Err(anyhow!(
-                    "web_search: unknown provider `{other}`. Valid: serper, google, brave, bing, duckduckgo-free, bing-free, baidu-free, sogou-free — or omit `provider` to auto-detect"
+                    "web_search: unknown provider `{other}`. Valid: serper, google, brave, bing, aimlapi, duckduckgo-free, bing-free, baidu-free, sogou-free — or omit `provider` to auto-detect"
                 ));
             }
         };
@@ -3733,5 +3743,202 @@ mod fetch_env_tests {
             expand_fetch_env_with("${OPENAI_API_KEY}", Some("api.example.com"), &v).expect("ok"),
             "${OPENAI_API_KEY}"
         );
+    }
+}
+
+// ---------------------------------------------------------------------------
+// AI/ML API Toolbox search backend (`provider: "aimlapi"`)
+// ---------------------------------------------------------------------------
+
+/// Run endpoint of the AI/ML API Toolbox. Same key as the AI/ML API chat
+/// provider (`AIMLAPI_API_KEY`), sent as `Authorization: Bearer`.
+const AIMLAPI_TOOLBOX_RUN_URL: &str = "https://tools.aimlapi.com/v1/tools/run";
+/// Toolbox tool behind `provider: "aimlapi"`: multi-engine web search.
+const AIMLAPI_SEARCH_TOOL: &str = "search1api/search";
+/// Spend cap per search call. The tool is priced per call (a fraction of a
+/// cent); above the cap the Toolbox refuses the run instead of billing it.
+const AIMLAPI_SEARCH_MAX_COST_USD: f64 = 0.01;
+
+/// The Toolbox key may only be sent to `https://tools.aimlapi.com` itself:
+/// no other scheme, host, port or userinfo.
+fn is_aimlapi_toolbox_url(url: &str) -> bool {
+    reqwest::Url::parse(url).is_ok_and(|u| {
+        u.scheme() == "https"
+            && u.host_str() == Some("tools.aimlapi.com")
+            && u.port().is_none()
+            && u.username().is_empty()
+            && u.password().is_none()
+    })
+}
+
+/// HTTP client for Toolbox calls. Redirects are never followed, so the
+/// bearer key cannot be forwarded to another host.
+fn aimlapi_toolbox_client() -> Result<reqwest::Client> {
+    Ok(reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_secs(30))
+        .build()?)
+}
+
+async fn aimlapi_toolbox_search(
+    url: &str,
+    key: &str,
+    query: &str,
+    limit: usize,
+) -> Result<Vec<Value>> {
+    if !is_aimlapi_toolbox_url(url) {
+        bail!("web_search: refusing to send the AI/ML API key to {url}");
+    }
+    let resp = aimlapi_toolbox_client()?
+        .post(url)
+        .bearer_auth(key)
+        .json(&json!({
+            "tool": AIMLAPI_SEARCH_TOOL,
+            "input": { "query": query, "max_results": limit.clamp(1, 50) },
+            "max_cost_usd": AIMLAPI_SEARCH_MAX_COST_USD,
+        }))
+        .send()
+        .await?;
+    let status = resp.status();
+    let body: Value = resp.json().await.unwrap_or(Value::Null);
+    if !status.is_success() {
+        let msg = body["error"]["message"]
+            .as_str()
+            .unwrap_or("request failed");
+        bail!("web_search: AI/ML API returned {status}: {msg}");
+    }
+    if body["is_error"].as_bool() == Some(true) {
+        bail!(
+            "web_search: AI/ML API search run failed (status {})",
+            body["status"].as_str().unwrap_or("unknown")
+        );
+    }
+    Ok(parse_aimlapi_search_results(&body, limit))
+}
+
+/// Map a Toolbox run response (`output.results[]` with `title`/`link`/
+/// `snippet`) to the web_search result shape.
+fn parse_aimlapi_search_results(body: &Value, limit: usize) -> Vec<Value> {
+    body["output"]["results"]
+        .as_array()
+        .map(|arr| {
+            arr.iter()
+                .take(limit)
+                .map(|item| {
+                    json!({
+                        "title": item["title"].as_str().unwrap_or(""),
+                        "url": item["link"].as_str().unwrap_or(""),
+                        "snippet": item["snippet"].as_str().unwrap_or("")
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod aimlapi_toolbox_tests {
+    use std::sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    };
+
+    use tokio::{
+        io::{AsyncReadExt, AsyncWriteExt},
+        net::TcpListener,
+    };
+
+    use super::*;
+
+    /// Local HTTP server that answers every request with `response` and
+    /// counts the connections it accepted.
+    async fn spawn_server(response: String) -> (String, Arc<AtomicUsize>) {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let hits = Arc::new(AtomicUsize::new(0));
+        let counter = hits.clone();
+        tokio::spawn(async move {
+            while let Ok((mut sock, _)) = listener.accept().await {
+                counter.fetch_add(1, Ordering::SeqCst);
+                let mut buf = [0u8; 4096];
+                let _ = sock.read(&mut buf).await;
+                let _ = sock.write_all(response.as_bytes()).await;
+                let _ = sock.shutdown().await;
+            }
+        });
+        (format!("http://{addr}"), hits)
+    }
+
+    #[test]
+    fn toolbox_url_guard_accepts_only_the_exact_host() {
+        assert!(is_aimlapi_toolbox_url(AIMLAPI_TOOLBOX_RUN_URL));
+        for bad in [
+            "http://tools.aimlapi.com/v1/tools/run",
+            "https://tools.aimlapi.com.evil.example/v1/tools/run",
+            "https://eviltools.aimlapi.com/v1/tools/run",
+            "https://api.aimlapi.com/v1/tools/run",
+            "https://tools.aimlapi.com:8443/v1/tools/run",
+            "https://user@tools.aimlapi.com/v1/tools/run",
+            "https://evil.example/?u=https://tools.aimlapi.com",
+            "not a url",
+        ] {
+            assert!(!is_aimlapi_toolbox_url(bad), "accepted {bad}");
+        }
+    }
+
+    #[tokio::test]
+    async fn search_never_contacts_a_foreign_host() {
+        let (base, hits) = spawn_server(
+            "HTTP/1.1 200 OK\r\ncontent-length: 2\r\nconnection: close\r\n\r\n{}".into(),
+        )
+        .await;
+        let err = aimlapi_toolbox_search(&format!("{base}/v1/tools/run"), "sk-test", "q", 3)
+            .await
+            .unwrap_err();
+        assert!(err.to_string().contains("refusing"), "{err}");
+        assert_eq!(hits.load(Ordering::SeqCst), 0, "key sent to a foreign host");
+    }
+
+    #[tokio::test]
+    async fn toolbox_client_does_not_follow_redirects() {
+        let (target, target_hits) = spawn_server(
+            "HTTP/1.1 200 OK\r\ncontent-length: 2\r\nconnection: close\r\n\r\n{}".into(),
+        )
+        .await;
+        let (origin, _) = spawn_server(format!(
+            "HTTP/1.1 302 Found\r\nlocation: {target}/steal\r\ncontent-length: 0\r\nconnection: close\r\n\r\n"
+        ))
+        .await;
+        let resp = aimlapi_toolbox_client()
+            .unwrap()
+            .get(format!("{origin}/v1/tools/run"))
+            .bearer_auth("sk-test")
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(resp.status().as_u16(), 302);
+        assert_eq!(
+            target_hits.load(Ordering::SeqCst),
+            0,
+            "redirect followed, key could leak"
+        );
+    }
+
+    #[test]
+    fn parses_toolbox_run_output() {
+        let body = json!({
+            "status": "completed",
+            "is_error": false,
+            "output": { "results": [
+                { "title": "Rust", "link": "https://www.rust-lang.org/", "snippet": "fast" },
+                { "title": "Wiki", "link": "https://en.wikipedia.org/wiki/Rust", "snippet": "lang" }
+            ]}
+        });
+        let out = parse_aimlapi_search_results(&body, 1);
+        assert_eq!(out.len(), 1);
+        assert_eq!(out[0]["url"], "https://www.rust-lang.org/");
+        assert_eq!(out[0]["title"], "Rust");
+        assert_eq!(out[0]["snippet"], "fast");
+        assert!(parse_aimlapi_search_results(&json!({}), 5).is_empty());
     }
 }

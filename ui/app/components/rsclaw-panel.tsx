@@ -3977,6 +3977,15 @@ function TauriConfigPageInner() {
                 <input style={{ ...fInput, minWidth: 260 }} type="password" placeholder="serper.dev key" value={getVal("tools.webSearch.serperApiKey", "")} onChange={(e) => updateConfig("tools.webSearch.serperApiKey", e.target.value)} />
               </div>
             )}
+            {getVal("tools.webSearch.provider", "bing-free") === "aimlapi" && (
+              <div style={{ ...fieldRow, borderBottom: "none" }}>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 12, color: V.t1, fontWeight: 500 }}>AI/ML API Key</div>
+                  <div style={{ fontSize: 10, color: V.t3, fontFamily: V.mono, marginTop: 2 }}>tools.webSearch.aimlapiApiKey</div>
+                </div>
+                <input style={{ ...fInput, minWidth: 260 }} type="password" placeholder="aimlapi.com key" value={getVal("tools.webSearch.aimlapiApiKey", "")} onChange={(e) => updateConfig("tools.webSearch.aimlapiApiKey", e.target.value)} />
+              </div>
+            )}
           </div>
 
           {/* Web browser */}

@@ -2117,7 +2117,7 @@ pub struct ExecToolConfig {
 #[serde(rename_all = "camelCase")]
 pub struct WebSearchConfig {
     /// Default search provider: "duckduckgo" | "google" | "bing" | "brave" |
-    /// "serper"
+    /// "serper" | "aimlapi"
     pub provider: Option<String>,
     /// API keys (alternative to env vars)
     pub brave_api_key: Option<SecretOrString>,
@@ -2126,6 +2126,9 @@ pub struct WebSearchConfig {
     pub bing_api_key: Option<SecretOrString>,
     /// Serper.dev API key for Google search results
     pub serper_api_key: Option<SecretOrString>,
+    /// AI/ML API key for the Toolbox search backend (falls back to env
+    /// AIMLAPI_API_KEY, the same key as the AI/ML API model provider)
+    pub aimlapi_api_key: Option<SecretOrString>,
     /// Max results per search (default: 5)
     pub max_results: Option<usize>,
     /// Disable web_search tool entirely

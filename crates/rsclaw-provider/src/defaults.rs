@@ -37,6 +37,7 @@ fn builtin_base_url(provider: &str) -> (&'static str, &'static str) {
         "siliconflow" => ("https://api.siliconflow.cn/v1", "bearer"),
         "openrouter" => ("https://openrouter.ai/api/v1", "bearer"),
         "gaterouter" => ("https://api.gaterouter.ai/openai/v1", "bearer"),
+        "aimlapi" => ("https://api.aimlapi.com/v1", "bearer"),
         "stepfun" => ("https://api.stepfun.com/v1", "bearer"),
         "cerebras" => ("https://api.cerebras.ai/v1", "bearer"),
         "cohere" => ("https://api.cohere.com/v2", "bearer"),
@@ -161,6 +162,17 @@ mod tests {
         let (url, auth) = builtin_base_url("ollama");
         assert_eq!(url, "http://localhost:11434");
         assert_eq!(auth, "none");
+    }
+
+    #[test]
+    fn builtin_aimlapi_is_bearer_on_exact_host() {
+        let (url, auth) = builtin_base_url("aimlapi");
+        assert_eq!(url, "https://api.aimlapi.com/v1");
+        assert_eq!(auth, "bearer");
+        assert_eq!(
+            models_url("aimlapi", url),
+            "https://api.aimlapi.com/v1/models"
+        );
     }
 
     #[test]

@@ -2575,6 +2575,7 @@ async fn test_provider(
             "siliconflow" => "https://api.siliconflow.cn/v1",
             "openrouter" => "https://openrouter.ai/api/v1",
             "gaterouter" => "https://api.gaterouter.ai/openai/v1",
+            "aimlapi" => "https://api.aimlapi.com/v1",
             "ollama" => "http://localhost:11434",
             "rsclaw" => "https://api.rsclaw.ai/v1",
             "custom" | "codingplan" => "",

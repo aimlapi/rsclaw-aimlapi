@@ -1344,7 +1344,7 @@ pub fn build_tool_list(
             "type": "object",
             "properties": {
                 "query":    {"type": "string", "description": "Search query — specific keywords + dates."},
-                "provider": {"type": "string", "description": "duckduckgo | google | bing | brave. Empty = default."},
+                "provider": {"type": "string", "description": "duckduckgo | google | bing | brave | serper | aimlapi. Empty = default."},
                 "limit":    {"type": "integer", "default": 5, "description": "Max results."},
                 "deep":     {"type": "boolean", "default": false, "description": "When true, don't return snippets — fetch the top pages' full text, rerank the most relevant passages against the query, and return those text chunks with their source URLs. Use for precision questions where snippets are too thin (analysis, comparisons, 'what does X actually say'). Slower (a few seconds); skip for quick lookups."}
             },
