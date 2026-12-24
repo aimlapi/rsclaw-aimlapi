@@ -269,8 +269,8 @@ const FALLBACK_PROVIDERS: Record<string, CatalogProviderDef> = {
 FALLBACK_PROVIDERS.grok = FALLBACK_PROVIDERS.xai;
 
 // Old order arrays used `grok`; remap to `xai` to match the canonical id.
-const FALLBACK_PROV_ORDER_ZH = ["rsclaw","agnes","aimlapi","qwen","deepseek","doubao","custom","codingplan","minimax","kimi","zhipu","ollama","gaterouter","openrouter","anthropic","openai","gemini","xai","groq","siliconflow"];
-const FALLBACK_PROV_ORDER_EN = ["rsclaw","agnes","aimlapi","anthropic","openai","gemini","xai","openrouter","ollama","custom","codingplan","groq","doubao","qwen","minimax","deepseek","kimi","zhipu","gaterouter","siliconflow"];
+const FALLBACK_PROV_ORDER_ZH = ["rsclaw","agnes","qwen","deepseek","doubao","custom","codingplan","minimax","kimi","zhipu","ollama","gaterouter","openrouter","anthropic","openai","gemini","xai","groq","siliconflow","aimlapi"];
+const FALLBACK_PROV_ORDER_EN = ["rsclaw","agnes","anthropic","openai","gemini","xai","openrouter","ollama","custom","codingplan","groq","doubao","qwen","minimax","deepseek","kimi","zhipu","gaterouter","siliconflow","aimlapi"];
 
 const FALLBACK_CHANNELS: Record<string, CatalogChannelDef> = {
   feishu:   { id: "feishu",   icon: "飞", name: "飞书 / Lark", nameEn: "Feishu / Lark",  hasQr: true, qrLabel: "扫码", qrLabelEn: "QR", credFields: [

@@ -54,25 +54,6 @@ has_base_url     = true
 order_zh        = 1
 order_en        = 1
 
-# AI/ML API — OpenAI-compatible gateway (chat/completions, /models) with
-# Bearer auth. The model id after `aimlapi/` is forwarded as-is, e.g.
-# aimlapi/openai/gpt-5.4-mini. Catalog: https://api.aimlapi.com/v1/models
-[[providers]]
-name       = "aimlapi"
-label      = "AI/ML API"
-env_var    = "AIMLAPI_API_KEY"
-model      = "aimlapi/anthropic/claude-sonnet-4.6"
-base_url   = "https://api.aimlapi.com/v1"
-needs_key  = true
-name_zh         = "AI/ML API"
-name_en         = "AI/ML API"
-tag_zh          = "聚合路由"
-tag_en          = "Aggregator"
-key_label       = "AI/ML API Key"
-key_placeholder = "sk-..."
-order_zh        = 2
-order_en        = 2
-
 [[providers]]
 name       = "doubao"
 label      = "Doubao (ByteDance)"
@@ -88,8 +69,8 @@ tag_en          = "ByteDance"
 key_label       = "ARK API Key"
 key_placeholder = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 has_base_url     = true
-order_zh        = 5
-order_en        = 12
+order_zh        = 4
+order_en        = 11
 
 [[providers]]
 name       = "qwen"
@@ -104,8 +85,8 @@ tag_zh          = "国内直连"
 tag_en          = "China direct"
 key_label       = "DashScope API Key"
 key_placeholder = "sk-..."
-order_zh        = 3
-order_en        = 13
+order_zh        = 2
+order_en        = 12
 
 [[providers]]
 name       = "minimax"
@@ -120,8 +101,8 @@ tag_zh          = "国内"
 tag_en          = "China"
 key_label       = "MiniMax API Key"
 key_placeholder = "eyJ..."
-order_zh        = 8
-order_en        = 14
+order_zh        = 7
+order_en        = 13
 
 [[providers]]
 name       = "deepseek"
@@ -136,8 +117,8 @@ tag_zh          = "低成本"
 tag_en          = "Low cost"
 key_label       = "DeepSeek API Key"
 key_placeholder = "sk-..."
-order_zh        = 4
-order_en        = 15
+order_zh        = 3
+order_en        = 14
 
 [[providers]]
 name       = "kimi"
@@ -154,8 +135,8 @@ tag_en          = "China"
 key_label       = "Kimi API Key"
 key_placeholder = "sk-..."
 has_base_url     = true
-order_zh        = 9
-order_en        = 16
+order_zh        = 8
+order_en        = 15
 
 [[providers]]
 name       = "zhipu"
@@ -170,8 +151,8 @@ tag_zh          = "国内"
 tag_en          = "China"
 key_label       = "Zhipu API Key"
 key_placeholder = "sk-..."
-order_zh        = 10
-order_en        = 17
+order_zh        = 9
+order_en        = 16
 
 [[providers]]
 name       = "gaterouter"
@@ -186,8 +167,8 @@ tag_zh          = "聚合路由"
 tag_en          = "Aggregator"
 key_label       = "GateRouter Key"
 key_placeholder = "sk-..."
-order_zh        = 12
-order_en        = 18
+order_zh        = 11
+order_en        = 17
 
 [[providers]]
 name       = "openrouter"
@@ -202,8 +183,27 @@ tag_zh          = "聚合路由"
 tag_en          = "Aggregator"
 key_label       = "OpenRouter Key"
 key_placeholder = "sk-or-..."
-order_zh        = 13
-order_en        = 7
+order_zh        = 12
+order_en        = 6
+
+# AI/ML API — OpenAI-compatible gateway (chat/completions, /models) with
+# Bearer auth. The model id after `aimlapi/` is forwarded as-is, e.g.
+# aimlapi/openai/gpt-5.4-mini. Catalog: https://api.aimlapi.com/v1/models
+[[providers]]
+name       = "aimlapi"
+label      = "AI/ML API"
+env_var    = "AIMLAPI_API_KEY"
+model      = "aimlapi/anthropic/claude-sonnet-4.6"
+base_url   = "https://api.aimlapi.com/v1"
+needs_key  = true
+name_zh         = "AI/ML API"
+name_en         = "AI/ML API"
+tag_zh          = "聚合路由"
+tag_en          = "Aggregator"
+key_label       = "AI/ML API Key"
+key_placeholder = "sk-..."
+order_zh        = 19
+order_en        = 19
 
 [[providers]]
 name       = "anthropic"
@@ -219,8 +219,8 @@ tag_zh          = "推荐"
 tag_en          = "Recommended"
 key_label       = "Anthropic API Key"
 key_placeholder = "sk-ant-..."
-order_zh        = 14
-order_en        = 3
+order_zh        = 13
+order_en        = 2
 
 [[providers]]
 name       = "openai"
@@ -233,8 +233,8 @@ name_zh         = "OpenAI (GPT)"
 name_en         = "OpenAI (GPT)"
 key_label       = "OpenAI API Key"
 key_placeholder = "sk-..."
-order_zh        = 15
-order_en        = 4
+order_zh        = 14
+order_en        = 3
 
 [[providers]]
 name       = "gemini"
@@ -248,8 +248,8 @@ name_zh         = "Google Gemini"
 name_en         = "Google Gemini"
 key_label       = "Gemini API Key"
 key_placeholder = "AIza..."
-order_zh        = 16
-order_en        = 5
+order_zh        = 15
+order_en        = 4
 
 [[providers]]
 name       = "xai"
@@ -262,8 +262,8 @@ name_zh         = "xAI (Grok)"
 name_en         = "xAI (Grok)"
 key_label       = "xAI API Key"
 key_placeholder = "xai-..."
-order_zh        = 17
-order_en        = 6
+order_zh        = 16
+order_en        = 5
 
 [[providers]]
 name       = "groq"
@@ -278,8 +278,8 @@ tag_zh          = "快速推理"
 tag_en          = "Fast"
 key_label       = "Groq API Key"
 key_placeholder = "gsk_..."
-order_zh        = 18
-order_en        = 11
+order_zh        = 17
+order_en        = 10
 
 [[providers]]
 name       = "siliconflow"
@@ -294,8 +294,8 @@ tag_zh          = "国内加速"
 tag_en          = "China accel"
 key_label       = "SiliconFlow Key"
 key_placeholder = "sk-..."
-order_zh        = 19
-order_en        = 19
+order_zh        = 18
+order_en        = 18
 
 [[providers]]
 name       = "ollama"
@@ -312,8 +312,8 @@ tag_en          = "No Key"
 key_label       = "URL"
 key_placeholder = "http://localhost:11434/v1"
 is_url           = true
-order_zh        = 11
-order_en        = 8
+order_zh        = 10
+order_en        = 7
 
 [[providers]]
 name       = "codingplan"
@@ -331,8 +331,8 @@ tag_en          = "Coding Plan"
 key_label       = "API URL"
 key_placeholder = "https://api.example.com/v1"
 is_url           = true
-order_zh        = 7
-order_en        = 10
+order_zh        = 6
+order_en        = 9
 
 [[providers]]
 name       = "custom"
@@ -349,8 +349,8 @@ tag_en          = "Custom"
 key_label       = "API URL"
 key_placeholder = "https://api.example.com/v1"
 is_url           = true
-order_zh        = 6
-order_en        = 9
+order_zh        = 5
+order_en        = 8
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Channels
